@@ -22,7 +22,7 @@ PostgreSQL must be running with trust auth for local connections and a role matc
 
 ### Frontend (`browser/react/`)
 
-- **Entry**: `browser/react/index.tsx` — mounts React Router v6 (hash history) with Redux Provider
+- **Entry**: `browser/react/index.tsx` — mounts React Router v7 (hash history) with Redux Provider
 - **Store**: `browser/react/store.ts` — Redux Toolkit `configureStore`; exports `RootState` / `AppDispatch` / `AppThunk`. Pre-typed hooks live in `hooks.ts`; shared domain entities, state slices, and the action union are in `types.ts`.
 - **Pattern**: containers (smart, Redux-connected via `useAppSelector` / `useAppDispatch`) in `containers/`, presentational components in `components/`
 - **Action flow**: `action-creators/` dispatch async thunks (client uses `fetch` via `apiFetch`) → `reducers/` update state slices: `albums`, `artists`, `playlists`, `player`, `lyrics`, `songs`

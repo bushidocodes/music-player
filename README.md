@@ -40,4 +40,4 @@ npm start            # Vite (:3000) + tsx-watched API (:1337)
 
 ## Node 24 compatibility
 
-The codebase is written in TypeScript, bundled with Vite, and tested with Vitest, on modern dependencies (`pg@8`, `@reduxjs/toolkit`, `react-router-dom@6`) that run on Node 24 LTS without patches or workarounds. The server runs directly from TypeScript via `tsx`.
+The codebase is written in TypeScript, bundled with Vite, and tested with Vitest, on modern dependencies (`pg@8`, `@reduxjs/toolkit`, `react-router-dom@7`) that run on Node 24 LTS without patches or workarounds. The server runs directly from TypeScript via `tsx`.
