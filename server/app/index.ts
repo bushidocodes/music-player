@@ -29,7 +29,9 @@ const errorHandler: ErrorRequestHandler = (err: unknown, req, res, next) => {
   console.error(err instanceof Error ? err.stack : err);
   const status = err instanceof HttpError ? err.status : 500;
   const message =
-    (err instanceof Error && err.message) || 'Internal server error.';
+    err instanceof HttpError && status >= 400 && status < 500
+      ? err.message
+      : 'Internal server error.';
   res.status(status).send(message);
 };
 app.use(errorHandler);
