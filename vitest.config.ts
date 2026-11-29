@@ -5,7 +5,11 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['server/**/*.test.ts', 'browser/react/artist-name-match.test.ts'],
+    include: [
+      'server/**/*.test.ts',
+      'browser/react/**/*.test.ts',
+      'browser/react/**/*.test.tsx',
+    ],
     coverage: {
       provider: 'v8',
       include: ['server/**/*.ts'],

@@ -3,6 +3,7 @@ import type { Song } from '../types';
 
 interface AddSongProps {
   songs?: Song[];
+  songId: number | string;
   error: boolean;
   handleChange: (e: ChangeEvent<HTMLSelectElement>) => void;
   handleSubmit: (e: FormEvent) => void;
@@ -31,6 +32,7 @@ export default function AddSong(props: AddSongProps) {
                 className="form-control"
                 name="song"
                 required
+                value={props.songId}
                 onChange={handleChange}
               >
                 {songs &&

@@ -9,6 +9,10 @@ export default function createLyricsRouter(fetch: typeof globalThis.fetch) {
     try {
       const url = `${lyricsAPIPrefix}/${encodeURIComponent(req.params.artist)}/${encodeURIComponent(req.params.song)}`;
       const response = await fetch(url);
+      if (response.status === 404) {
+        res.send({ lyric: null });
+        return;
+      }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = (await response.json()) as { lyrics?: string | null };
       const lyric = data?.lyrics ?? null;

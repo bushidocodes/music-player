@@ -122,28 +122,37 @@ function NewPlaylistRoute() {
   return <NewPlaylistContainer navigate={navigate} />;
 }
 
-createRoot(document.getElementById('app')!).render(
-  <Provider store={store}>
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<AppWrapper />}>
-          <Route index element={<Navigate to="/albums" replace />} />
-          <Route path="albums" element={<AlbumsContainer />} />
-          <Route path="albums/:albumId" element={<AlbumRoute />} />
-          <Route path="artists" element={<FilterableArtistsContainer />} />
-          <Route path="artists/:artistId" element={<ArtistRoute />}>
-            <Route path="albums" element={<ArtistAlbums />} />
-            <Route path="songs" element={<ArtistSongs />} />
-          </Route>
-          <Route path="stations" element={<StationsLayout />}>
-            <Route index element={<StationsContainer />} />
-            <Route path=":genre" element={<StationRoute />} />
-          </Route>
-          <Route path="new-playlist" element={<NewPlaylistRoute />} />
-          <Route path="playlists/:playlistId" element={<PlaylistRoute />} />
-          <Route path="lyrics" element={<LyricsContainer />} />
-        </Route>
-      </Routes>
-    </HashRouter>
-  </Provider>
-);
+export function appRouteElement() {
+  return (
+    <Route path="/" element={<AppWrapper />}>
+      <Route index element={<Navigate to="/albums" replace />} />
+      <Route path="albums" element={<AlbumsContainer />} />
+      <Route path="albums/:albumId" element={<AlbumRoute />} />
+      <Route path="artists" element={<FilterableArtistsContainer />} />
+      <Route path="artists/:artistId" element={<ArtistRoute />}>
+        <Route index element={<Navigate to="albums" replace />} />
+        <Route path="albums" element={<ArtistAlbums />} />
+        <Route path="songs" element={<ArtistSongs />} />
+      </Route>
+      <Route path="stations" element={<StationsLayout />}>
+        <Route index element={<StationsContainer />} />
+        <Route path=":genre" element={<StationRoute />} />
+      </Route>
+      <Route path="new-playlist" element={<NewPlaylistRoute />} />
+      <Route path="playlists/:playlistId" element={<PlaylistRoute />} />
+      <Route path="lyrics" element={<LyricsContainer />} />
+    </Route>
+  );
+}
+
+const appNode =
+  typeof document === 'undefined' ? null : document.getElementById('app');
+if (appNode) {
+  createRoot(appNode).render(
+    <Provider store={store}>
+      <HashRouter>
+        <Routes>{appRouteElement()}</Routes>
+      </HashRouter>
+    </Provider>
+  );
+}

@@ -6,6 +6,16 @@ interface ApiFetchOptions {
   body?: unknown;
 }
 
+export class ApiError extends Error {
+  status: number;
+
+  constructor(status: number, statusText: string) {
+    super(statusText || `HTTP ${status}`);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
 export async function apiFetch<T = unknown>(
   url: string,
   options: ApiFetchOptions = {}
@@ -16,7 +26,7 @@ export async function apiFetch<T = unknown>(
     headers: { 'Content-Type': 'application/json', ...headers },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!res.ok) throw new Error(res.statusText);
+  if (!res.ok) throw new ApiError(res.status, res.statusText);
   return res.json() as Promise<T>;
 }
 
