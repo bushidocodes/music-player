@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import type { Response } from 'express';
 import express from 'express';
 import fs from 'fs';
 import http from 'http';
@@ -7,6 +8,21 @@ import { parseStream } from 'music-metadata';
 import { PassThrough, Readable } from 'stream';
 import type { SongRepository } from '../../db/models/types.js';
 import { HttpError } from '../http-error.js';
+
+const ART_CACHE_CONTROL = 'public, max-age=86400';
+
+type CachedArt =
+  | { kind: 'image'; format: string; data: Buffer }
+  | { kind: 'none' };
+
+function sendArt(res: Response, art: CachedArt) {
+  res.set('Cache-Control', ART_CACHE_CONTROL);
+  if (art.kind === 'image') {
+    res.set('Content-Type', art.format).send(art.data);
+    return;
+  }
+  res.redirect('/default-album.jpg');
+}
 
 const MAX_REDIRECTS = 10;
 function open(url: string): Readable {
@@ -45,6 +61,7 @@ function open(url: string): Readable {
 
 export default function createSongsRouter(Song: SongRepository) {
   const router = express.Router();
+  const artBySongId = new Map<number, CachedArt>();
 
   router.get('/', async (req, res, next) => {
     try {
@@ -70,20 +87,33 @@ export default function createSongsRouter(Song: SongRepository) {
 
   router.get('/:songId', (req, res) => res.json(req.song));
 
-  router.get('/:songId/image', async (req, res, next) => {
-    const stream = open(req.song.url);
+  router.get('/:songId/image', async (req, res) => {
+    const cached = artBySongId.get(req.song.id);
+    if (cached) {
+      sendArt(res, cached);
+      return;
+    }
+
+    let stream: Readable | undefined;
     try {
+      stream = open(req.song.url);
       const metadata = await parseStream(stream, undefined, {
         duration: false,
       });
       stream.destroy();
       const pic = metadata.common.picture?.[0];
-      pic
-        ? res.set('Content-Type', pic.format).send(Buffer.from(pic.data))
-        : res.redirect('/default-album.jpg');
-    } catch (err) {
-      stream.destroy();
-      next(err);
+      const art: CachedArt = pic
+        ? {
+            kind: 'image',
+            format: pic.format,
+            data: Buffer.from(pic.data),
+          }
+        : { kind: 'none' };
+      artBySongId.set(req.song.id, art);
+      sendArt(res, art);
+    } catch {
+      stream?.destroy();
+      res.redirect('/default-album.jpg');
     }
   });
 
