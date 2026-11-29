@@ -11,9 +11,10 @@ export const setLyrics = (text: string | null): AppAction => ({
 export const searchLyrics =
   (artist: string, song: string): AppThunk<Promise<void>> =>
   async (dispatch) => {
+    dispatch(setLyrics(null));
     try {
       const data = await apiFetch<{ lyric: string | null }>(
-        `/api/lyrics/${artist}/${song}`
+        `/api/lyrics/${encodeURIComponent(artist)}/${encodeURIComponent(song)}`
       );
       dispatch(setLyrics(data.lyric));
     } catch (err) {

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import fs from 'fs';
 import http from 'http';
@@ -11,7 +12,8 @@ const MAX_REDIRECTS = 10;
 function open(url: string): Readable {
   const parsed = new URL(url);
   if (parsed.protocol === 'file:') {
-    return fs.createReadStream(decodeURIComponent(parsed.pathname));
+    // pathname keeps a leading slash on a Windows drive letter (`/C:/...`).
+    return fs.createReadStream(fileURLToPath(parsed));
   }
   const pass = new PassThrough();
   function fetch(currentUrl: string, redirectCount: number) {
@@ -88,7 +90,7 @@ export default function createSongsRouter(Song: SongRepository) {
   router.get('/:songId/audio', (req, res) => {
     const parsedUrl = new URL(req.song.url);
     parsedUrl.protocol === 'file:'
-      ? res.sendFile(decodeURIComponent(parsedUrl.pathname))
+      ? res.sendFile(fileURLToPath(parsedUrl))
       : res.redirect(req.song.url);
   });
 

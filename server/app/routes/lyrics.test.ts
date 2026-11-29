@@ -57,6 +57,45 @@ describe('GET /api/lyrics/:artist/:song', () => {
     expect(err).toBe(apiErr);
   });
 
+  it('returns a null lyric when the upstream API responds 404', async () => {
+    fetchStub = async () => ({
+      ok: false,
+      status: 404,
+      json: async () => ({ error: 'No lyrics found' }),
+    });
+    const req = { params: { artist: 'Nobody', song: 'No Such Song' } };
+    let sent;
+    let err;
+    await getLyrics(
+      req,
+      {
+        send: (b) => {
+          sent = b;
+        },
+      },
+      (e) => {
+        err = e;
+      }
+    );
+    expect(err).toBeUndefined();
+    expect(sent).toEqual({ lyric: null });
+  });
+
+  it('still forwards upstream failures other than 404', async () => {
+    fetchStub = async () => ({
+      ok: false,
+      status: 503,
+      json: async () => ({}),
+    });
+    const req = { params: { artist: 'Adele', song: 'Hello' } };
+    let err;
+    await getLyrics(req, { send: () => {} }, (e) => {
+      err = e;
+    });
+    expect(err).toBeInstanceOf(Error);
+    expect(err.message).toBe('HTTP 503');
+  });
+
   it('URL-encodes special characters in the artist and song names', async () => {
     let capturedUrl;
     fetchStub = async (url) => {
