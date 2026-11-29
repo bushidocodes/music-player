@@ -5,6 +5,9 @@
   "type": "module",
   "main": "server/start.ts",
   "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "vite & tsx watch server/start.ts",
     "build": "vite build",
@@ -16,7 +19,7 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "seed": "tsx ./bin/seed.ts",
-    "db-init": "pg-init juke"
+    "db-init": "tsx ./bin/db-init.ts"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.14.0",

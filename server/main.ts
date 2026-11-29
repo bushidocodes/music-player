@@ -6,8 +6,9 @@ import startDb from './db/index.js';
 const server = http.createServer();
 
 const startServer = () => {
-  const PORT = process.env.PORT || 1337;
-  server.listen(PORT, () => {
+  const PORT = Number(process.env.PORT) || 1337;
+  const HOST = process.env.HOST || '127.0.0.1';
+  server.listen(PORT, HOST, () => {
     console.log(
       styleText('blue', 'Server started on port') +
         ' ' +

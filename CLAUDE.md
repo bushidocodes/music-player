@@ -5,16 +5,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm install          # Install dependencies
-npm run seed         # Seed database with music.xml / iTunes library data
-npm start            # Dev server: Vite (:3000) + tsx-watched API (:1337)
-npm test             # Run server-side tests (Vitest)
-npm run typecheck    # Type-check both the browser and server TS projects
-npm run lint         # Biome (lint + format check)
-npm run build        # Production build (Vite → public/)
+pnpm install          # Install dependencies
+pnpm run seed         # Seed database with music.xml / iTunes library data
+pnpm start            # Dev server: Vite (:3000) + tsx-watched API (:1337)
+pnpm test             # Run server-side tests (Vitest)
+pnpm run typecheck    # Type-check both the browser and server TS projects
+pnpm run lint         # Biome (lint + format check)
+pnpm run build        # Production build (Vite → public/)
 ```
 
-PostgreSQL must be running with trust auth for local connections and a role matching your OS username. See README.md for setup steps.
+PostgreSQL must be running locally. Use a password-authenticated role with no superuser privileges that owns the juke database. See README.md for setup steps.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ PostgreSQL must be running with trust auth for local connections and a role matc
 ### TypeScript / Build
 
 - Vite bundles `browser/react/index.tsx` → `public/` (hashed assets, served statically by Express). The server runs directly from `.ts` via `tsx`, so there is no separate server build step.
-- Two strict `tsconfig`s share `tsconfig.base.json`: the root `tsconfig.json` covers the Node side (`server/`, `bin/`, `scripts/`, NodeNext resolution — keep `.js` import specifiers), and `browser/tsconfig.json` covers the DOM/bundler side (`browser/react/`). `npm run typecheck` runs both. Test files (`*.test.ts`) are excluded from the strict typecheck and run under Vitest.
+- Two strict `tsconfig`s share `tsconfig.base.json`: the root `tsconfig.json` covers the Node side (`server/`, `bin/`, `scripts/`, NodeNext resolution — keep `.js` import specifiers), and `browser/tsconfig.json` covers the DOM/bundler side (`browser/react/`). `pnpm run typecheck` runs both. Test files (`*.test.ts`) are excluded from the strict typecheck and run under Vitest.
