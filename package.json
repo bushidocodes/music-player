@@ -22,19 +22,19 @@
     "db-init": "tsx ./bin/db-init.ts"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "^2.14.0",
+    "@reduxjs/toolkit": "^2.15.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "express": "^5.3.0",
-    "express-rate-limit": "^8.7.4",
+    "express-rate-limit": "^8.7.5",
     "morgan": "^1.12.1",
-    "music-metadata": "^12.5.0",
+    "music-metadata": "^12.8.2",
     "pg": "^8.23.1",
     "pg-hstore": "^2.3.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-redux": "^9.3.1",
-    "react-router-dom": "^7.18.5",
+    "react-router-dom": "^7.18.7",
     "sequelize": "^6.37.5",
     "serve-favicon": "^2.5.1"
   },
